@@ -32,4 +32,5 @@ WHERE NOT job = "manager" AND NOT job = "assistant manager";
 SELECT * FROM employees
 WHERE hire_date BETWEEN "2023-01-04" AND "2023-01-06";
 
-SELECT * FROM employees;
+SELECT * FROM employees
+WHERE job in ("cook", "cashier", "janitor");
