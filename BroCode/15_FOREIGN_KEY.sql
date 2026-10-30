@@ -22,3 +22,29 @@ CREATE TABLE transactions (
 );
 SELECT * FROM transactions;
 
+# Drop a foreign key
+ALTER TABLE transactions
+DROP FOREIGN KEY transactions_ibfk_1;
+
+# Give a foreign key a name to a foreign key that already exists
+ALTER TABLE transactions
+ADD CONSTRAINT fk_customer_id
+FOREIGN KEY(customer_id) REFERENCES customers(customer_id);
+
+DELETE FROM transactions;
+SELECT * FROM transactions;
+
+ALTER TABLE transactions
+AUTO_INCREMENT = 1000;
+
+INSERT INTO mydb.transactions(amount, customer_id)
+VALUES (4.99,3),
+       (2.89, 2),
+       (3.38, 3),
+       (4.99, 1);
+
+# This will cause an error
+DELETE FROM customers
+WHERE customer_id = 3;
+
+SELECT * FROM transactions;
