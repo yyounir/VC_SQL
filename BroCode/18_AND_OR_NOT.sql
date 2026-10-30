@@ -27,3 +27,9 @@ WHERE job = "cook"
 # Find employees who are NOT a manager AND NOT an assistant manager
 SELECT * FROM employees
 WHERE NOT job = "manager" AND NOT job = "assistant manager";
+
+# Find employees where hire data is BETWEEN january 4th - 6th (data is always inclusive when using BETWEEN)
+SELECT * FROM employees
+WHERE hire_date BETWEEN "2023-01-04" AND "2023-01-06";
+
+SELECT * FROM employees;
