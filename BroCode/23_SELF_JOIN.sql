@@ -47,4 +47,17 @@ UPDATE employees
 SET employees.supervisor_id = 5
 WHERE employee_id = 3;
 
+UPDATE employees
+SET employees.supervisor_id = 1
+WHERE employee_id = 5;
+
 SELECT * FROM employees;
+
+# Display first and last names along with their supervisor in full name
+SELECT a.first_name, a.last_name,
+       concat(b.first_name, " ", b.last_name) AS "reports to"
+FROM employees AS a
+INNER JOIN employees AS b
+ON a.supervisor_id = b.employee_id;
+
+
