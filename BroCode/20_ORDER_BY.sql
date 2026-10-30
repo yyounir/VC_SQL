@@ -19,3 +19,5 @@ ORDER BY employee_id;
 SELECT * FROM employees
 ORDER BY employee_id DESC;
 
+SELECT * FROM transactions
+ORDER BY amount ASC, customer_id DESC;
